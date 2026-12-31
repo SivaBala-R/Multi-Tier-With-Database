@@ -27,7 +27,7 @@ pipeline {
         }
         stage('trivy file system scan'){
             steps {
-                sh "trivy fs ."
+                sh "trivy fs --format table -o ts.html ."
             }
         }
         stage('SonarQube'){
@@ -56,7 +56,7 @@ pipeline {
         }
         // stage('trivy image scan'){
         //     steps {
-        //         sh "trivy image siva3344/bankapp:latest"
+        //         sh "trivy image --format table -o image.html siva3344/bankapp:latest"
         //     }
         // }
         stage('push docker image'){

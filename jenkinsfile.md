@@ -68,5 +68,20 @@ pipeline {
                 }
             }
         }
+        stage('Eks deploy'){
+            steps {
+                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'devopsshack-cluster', contextName: '', credentialsId: 'k8s-token', namespace: 'webapps', serverUrl: '']]) {
+                    sh "kubectl -f apply ds.yml"
+                    sleep 30
+                }
+            }
+        }
+        stage('Eks deloly verify'){
+            steps {
+                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'devopsshack-cluster', contextName: '', credentialsId: 'k8s-token', namespace: 'webapps', serverUrl: '']]) {
+                    sh "kubectl get svc"
+                }
+            }
+        }
     }
 }
